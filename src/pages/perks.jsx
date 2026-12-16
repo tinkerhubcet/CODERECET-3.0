@@ -4,7 +4,7 @@ export default function Perks() {
   return (
     <section
       id="perks"
-      className="bg-custom-black w-full py-16 md:py-24 overflow-hidden"
+      className="bg-transparent w-full py-16 md:py-24 overflow-hidden"
     >
       <div className="flex flex-col mt-4 md:mt-8">
         <img

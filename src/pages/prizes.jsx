@@ -4,7 +4,7 @@ export default function Prizes() {
   return (
     <section
       id="prizes"
-      className="bg-custom-black w-full py-16 md:py-24 overflow-hidden lg:-mt-20"
+      className="bg-transparent w-full py-16 md:py-24 overflow-hidden lg:-mt-20"
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-[100px]">
         <div className="mb-12 md:mb-[210px] leading-none">

@@ -20,9 +20,12 @@
   }
 
 :root {
-  --color-black: #1a1a1a;
-  --color-white: #fffffa;
-  --color-secondary: #E6F85A;
+  --color-black: #0B1215;
+  --color-white: #F4F1EA;
+  --color-secondary: #FF6B3D;
+  --color-surface: #111B20;
+  --color-surface-elevated: #17242A;
+  --color-yellow: #E59A3C;
 }
 
 html,
@@ -33,6 +36,33 @@ body,
   padding: 0;
   overflow-x: hidden;
   background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background-color: #090E11;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 12% 8%, rgba(22, 54, 64, 0.58) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 28%, rgba(62, 27, 19, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 85% 55% at 25% 75%, rgba(16, 40, 48, 0.52) 0%, transparent 68%),
+    radial-gradient(ellipse 60% 45% at 80% 92%, rgba(44, 24, 18, 0.28) 0%, transparent 60%),
+    linear-gradient(180deg, #090E11 0%, #0E181D 48%, #0A1115 100%);
+  background-attachment: fixed;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
 }
 
 @tailwind base;

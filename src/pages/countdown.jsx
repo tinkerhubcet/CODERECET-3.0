@@ -42,12 +42,12 @@ const Countdown = () => {
   return (
     <div
       id="countdown"
-      className="bg-custom-black px-4 sm:px-8 lg:px-24 py-10 sm:py-16 lg:py-24"
+      className="bg-transparent px-4 sm:px-8 lg:px-24 py-10 sm:py-16 lg:py-24"
     >
       <div
         className="w-full rounded-[16.631px] overflow-hidden pt-4 pb-6 px-4 lg:pt-[16.631px] lg:pb-[29.105px] lg:px-[16.631px]"
         style={{
-          border: '1.039px solid #e6f85a',
+          border: '1.039px solid var(--color-secondary)',
         }}
       >
         <div className="flex justify-between items-center w-full">

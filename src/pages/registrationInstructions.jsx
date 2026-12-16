@@ -8,7 +8,7 @@ function RegistrationInstructions() {
   ];
 
   return (
-    <div className="min-h-screen bg-custom-black text-custom-white px-6 py-10 sm:px-10 lg:px-16">
+    <div className="min-h-screen bg-transparent text-custom-white px-6 py-10 sm:px-10 lg:px-16">
       <div className="max-w-4xl mx-auto">
         <h1 className="font-thomeo text-3xl sm:text-5xl text-custom-secondary mb-6">
           Registration Instructions

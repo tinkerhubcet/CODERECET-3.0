@@ -6,11 +6,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "custom-black":'var(--color-black)',
-        'custom-yellow': '#C88D28',
+        "custom-black": 'var(--color-black)',
+        'custom-yellow': 'var(--color-yellow)',
         'custom-white': 'var(--color-white)',
-        'custom-gray':'#9C9C9C',
-        'custom-secondary': 'var(--color-secondary)'
+        'custom-gray': '#8A969B',
+        'custom-secondary': 'var(--color-secondary)',
+        'custom-surface': 'var(--color-surface)',
       },
       fontFamily: {
         seasons_r:['Seasons_r'],

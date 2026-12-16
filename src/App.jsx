@@ -40,7 +40,7 @@ function App() {
 
   return (
     <Router>
-      <div className="flex flex-col bg-custom-black">
+      <div className="flex flex-col bg-transparent">
         <AnimatePresence>
           {showIntro && (
             <motion.div

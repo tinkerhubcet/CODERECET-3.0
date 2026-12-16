@@ -108,7 +108,7 @@ function ProblemStatementCard({ title, summary }) {
         className="h-full w-full flex flex-col justify-center p-4 md:p-6"
         style={{
           borderRadius: "15.6px",
-          backgroundColor: "#181818",
+          backgroundColor: "#111B20",
           backgroundImage:
             "linear-gradient(156.51deg, rgba(250, 250, 250, 0.25) -151.95%, rgba(8, 8, 8, 0.25) 55.32%, rgba(107, 107, 107, 0.25) 202.54%)",
         }}
@@ -128,13 +128,13 @@ function AllStatementsPage() {
   }, []);
 
   return (
-    <section className="problem-section w-full bg-[#1a1a1a] min-h-screen flex flex-col items-center pt-12 md:py-20 overflow-x-hidden relative" id="all-statements">
+    <section className="problem-section w-full bg-transparent min-h-screen flex flex-col items-center pt-12 md:py-20 overflow-x-hidden relative" id="all-statements">
       <div className="mb-8 leading-none text-center px-4 w-full">
         <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">PROBLEM</span>
         <span className="font-thomeo text-white text-[56px] md:text-[76px] block -mt-2">STATEMENTS</span>
       </div>
       
-      <div className="w-full max-w-6xl md:rounded-2xl bg-transparent md:bg-[#222] md:p-8 flex flex-col items-center relative">
+      <div className="w-full max-w-6xl md:rounded-2xl bg-transparent md:bg-[#111B20]/80 md:backdrop-blur-md md:border md:border-white/10 md:p-8 flex flex-col items-center relative">
         <button
           onClick={() => navigate(-1)}
           className="absolute top-4 right-4 md:top-8 md:right-8 z-10 bg-black/70 hover:bg-black p-2 rounded-full transition-all duration-200"

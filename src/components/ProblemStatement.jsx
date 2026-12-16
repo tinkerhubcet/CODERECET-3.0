@@ -109,7 +109,7 @@ function ProblemStatementCard({ title, summary }) {
         className="h-full w-full flex flex-col justify-start p-4 md:p-6"
         style={{
           borderRadius: "15.6px",
-          backgroundColor: "#181818",
+          backgroundColor: "#111B20",
           backgroundImage:
             "linear-gradient(156.51deg, rgba(250, 250, 250, 0.25) -151.95%, rgba(8, 8, 8, 0.25) 55.32%, rgba(107, 107, 107, 0.25) 202.54%)",
         }}
@@ -163,7 +163,7 @@ function ProblemStatement() {
   };
 
   return (
-    <section className="problem-section py-12 md:py-20 bg-[#f8fafc] overflow-x-hidden" id="problem-statements">
+    <section className="problem-section py-12 md:py-20 bg-transparent overflow-x-hidden" id="problem-statements">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-[100px]">
         <div className="mb-12 leading-none">
           <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">PROBLEM</span>
@@ -218,7 +218,7 @@ function ProblemStatement() {
 
         <div className="flex justify-center mt-12">
           <button
-            className="glassy-btn px-8 py-3 rounded-full text-white font-bold font-tactic_sans text-lg bg-gradient-to-br from-[#232323] to-[#1a1a1a] border border-custom-secondary backdrop-blur-md shadow-lg hover:scale-105 transition-transform"
+            className="glassy-btn px-8 py-3 rounded-full text-custom-white font-bold font-tactic_sans text-lg bg-gradient-to-br from-[#18262C] to-[#0F181C] border border-custom-secondary backdrop-blur-md shadow-lg hover:scale-105 transition-transform"
             onClick={() => navigate('/all-statements')}
           >
             VIEW STATEMENTS IN DETAIL
