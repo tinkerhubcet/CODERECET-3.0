@@ -1,5 +1,6 @@
 import React from "react";
 import { useState, useEffect } from "react";
+import SpotlightCard from "../components/SpotlightCard";
 
 const Countdown = () => {
   const formatNumber = (num) => (num < 10 ? `0${num}` : num);
@@ -44,11 +45,9 @@ const Countdown = () => {
       id="countdown"
       className="bg-transparent px-4 sm:px-8 lg:px-24 py-10 sm:py-16 lg:py-24"
     >
-      <div
-        className="w-full rounded-[16.631px] overflow-hidden pt-4 pb-6 px-4 lg:pt-[16.631px] lg:pb-[29.105px] lg:px-[16.631px]"
-        style={{
-          border: '1.039px solid var(--color-secondary)',
-        }}
+      <SpotlightCard
+        className="w-full"
+        innerClassName="pt-4 pb-6 px-4 lg:pt-[16.631px] lg:pb-[29.105px] lg:px-[16.631px]"
       >
         <div className="flex justify-between items-center w-full">
           <div className="flex-1 flex flex-col items-center justify-center pb-2 sm:pb-4 lg:pb-[24px]">
@@ -96,7 +95,7 @@ const Countdown = () => {
             </div>
           </div>
         </div>
-      </div>
+      </SpotlightCard>
     </div>
   );
 };
