@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "react-scroll";
 import { Link as RouterLink } from "react-router-dom";
 import { createBlendy } from "blendy";
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 
 
 function LandingPage() {
@@ -12,6 +13,23 @@ function LandingPage() {
   const [locationClosing, setLocationClosing] = useState(false);
   const [calendarClosing, setCalendarClosing] = useState(false);
   const blendyRef = useRef(null);
+  const heroRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothHeroScroll = useSpring(heroScroll, {
+    stiffness: 110,
+    damping: 26,
+    restDelta: 0.001,
+  });
+  const heroTitleY = useTransform(smoothHeroScroll, [0, 1], shouldReduceMotion ? [0, 0] : [0, -45]);
+  const gridY = useTransform(smoothHeroScroll, [0, 1], shouldReduceMotion ? [0, 0] : [0, -75]);
+  const cubeY = useTransform(smoothHeroScroll, [0, 1], shouldReduceMotion ? [0, 0] : [0, -115]);
+  const cubeScale = useTransform(smoothHeroScroll, [0, 1], shouldReduceMotion ? [1, 1] : [1, 0.94]);
+  const badgesY = useTransform(smoothHeroScroll, [0, 1], shouldReduceMotion ? [0, 0] : [0, -55]);
 
   useEffect(() => {
     blendyRef.current = createBlendy({ animation: 'dynamic' });
@@ -157,7 +175,7 @@ function LandingPage() {
                       </Link>
                     </li>
                     <li className="text-left mt-8 pt-4">
-                      <a href="https://code-recet-3.devfolio.co/application" target="_blank" rel="noopener noreferrer" className="rounded-full px-4 py-2 cursor-pointer inline-block" style={{ border: '1px solid rgba(230, 248, 90, 0.3)' }}>
+                      <a href="https://code-recet-3.devfolio.co/application" target="_blank" rel="noopener noreferrer" className="rounded-full px-4 py-2 cursor-pointer inline-block" style={{ border: '1px solid rgba(255, 107, 61, 0.45)' }}>
                         <span className="font-tactic_sans text-custom-white text-base">
                           Register Now - It's Free
                         </span>
@@ -167,7 +185,7 @@ function LandingPage() {
                       <RouterLink
                         to="/registration-instructions"
                         className="rounded-full px-4 py-2 cursor-pointer inline-block"
-                        style={{ border: '1px solid rgba(230, 248, 90, 0.3)' }}
+                        style={{ border: '1px solid rgba(255, 107, 61, 0.45)' }}
                         onClick={() => setIsOpen(false)}
                       >
                         <span className="font-tactic_sans text-custom-white text-base">
@@ -181,8 +199,8 @@ function LandingPage() {
             </nav>
           </div>
 
-          <div className="flex flex-col items-center justify-center min-h-[calc(100vh-120px)] relative mt-8 lg:mt-12 w-full">
-            <h1 className="text-center w-full px-2 sm:px-0 mt-8 md:mt-16 lg:mt-24">
+          <div ref={heroRef} className="flex flex-col items-center justify-center min-h-[calc(100vh-120px)] relative mt-8 lg:mt-12 w-full">
+            <motion.h1 style={{ y: heroTitleY }} className="text-center w-full px-2 sm:px-0 mt-8 md:mt-16 lg:mt-24 will-change-transform">
               <div className="font-thomeo text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-8xl" style={{ color: 'var(--color-white)', lineHeight: '1.1' }}>
                 CET<span className="font-satoshi_v">'</span>S
               </div>
@@ -192,31 +210,30 @@ function LandingPage() {
               <div className="font-hoops_brother text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-8xl mt-2 sm:mt-4 relative z-10" style={{ color: 'var(--color-secondary)' }}>
                 IS BACK.
               </div>
-            </h1>
+            </motion.h1>
 
             <div className="relative flex items-center justify-center w-full" style={{ minHeight: '180px' }}>
-              <img
+              <motion.img
                 src="/assets/landing/Grid.webp"
                 alt="Grid"
-                className="absolute left-1/2 -translate-x-1/2 bottom-[-10px] sm:bottom-[-30px] w-full max-w-[1200px]
-Add overflow-x-hidden pointer-events-none select-none z-10"
+                className="absolute left-1/2 -translate-x-1/2 bottom-[-10px] sm:bottom-[-30px] w-full max-w-[1200px] overflow-x-hidden pointer-events-none select-none z-10 will-change-transform"
                 draggable="false"
-                style={{ maxWidth: '1200px', opacity: 0.7 }}
+                style={{ maxWidth: '1200px', opacity: 0.7, y: gridY }}
               />
-              <img
-                className="z-20 relative -mt-10 sm:-mt-20 lg:-mt-32 w-full max-w-[300px] sm:w-[70vw] sm:max-w-[400px]"
+              <motion.img
+                className="z-20 relative -mt-10 sm:-mt-20 lg:-mt-32 w-full max-w-[300px] sm:w-[70vw] sm:max-w-[400px] will-change-transform"
                 src="/assets/landing/Cube.gif"
                 alt="Cube"
-                style={{ minWidth: '120px', maxWidth: '400px' }}
+                style={{ minWidth: '120px', maxWidth: '400px', y: cubeY, scale: cubeScale }}
               />
 
-              <div className="absolute left-0 right-0 mx-auto flex flex-row flex-wrap justify-between items-center px-4 sm:px-10 top-[60%] md:top-[70%] lg:top-[30%] gap-4">
+              <motion.div style={{ y: badgesY }} className="absolute left-0 right-0 mx-auto flex flex-row flex-wrap justify-between items-center px-4 sm:px-10 top-[60%] md:top-[70%] lg:top-[30%] gap-4 will-change-transform">
                 <div className="relative w-[110px] sm:w-full max-w-[180px] sm:max-w-[220px] md:max-w-[260px]">
                   <div
                     className="border border-custom-secondary rounded-lg px-4 py-3 sm:px-6 sm:py-4 text-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-custom-secondary/10 bg-opacity-80 backdrop-blur-sm"
-                    style={{ boxShadow: '0 0 20px rgba(230, 248, 90, 0.25)' }}
-                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 30px rgba(230, 248, 90, 0.5)'}
-                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(230, 248, 90, 0.25)'}
+                    style={{ boxShadow: '0 0 20px rgba(255, 107, 61, 0.28)' }}
+                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 30px rgba(255, 107, 61, 0.52)'}
+                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(255, 107, 61, 0.28)'}
                     data-blendy-from="calendar"
                   >
                     <div>
@@ -237,9 +254,9 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
                 <div className="relative w-[110px] sm:w-full max-w-[180px] sm:max-w-[220px] md:max-w-[260px]">
                   <div
                     className="border border-custom-secondary rounded-lg px-4 py-3 sm:px-6 sm:py-4 text-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-custom-secondary/10 bg-opacity-80 backdrop-blur-sm"
-                    style={{ boxShadow: '0 0 20px rgba(230, 248, 90, 0.25)' }}
-                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 30px rgba(230, 248, 90, 0.5)'}
-                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(230, 248, 90, 0.25)'}
+                    style={{ boxShadow: '0 0 20px rgba(255, 107, 61, 0.28)' }}
+                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 30px rgba(255, 107, 61, 0.52)'}
+                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(255, 107, 61, 0.28)'}
                     data-blendy-from="location"
                   >
                     <div>
@@ -257,7 +274,7 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
                     }}
                   />
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             <div className="lg:h-20 absolute bottom-0 w-full z-10 bg-[#0B1215]/85 backdrop-blur-md inline-flex flex-nowrap border-2 border-l-0 border-r-0 border-custom-gray/50">

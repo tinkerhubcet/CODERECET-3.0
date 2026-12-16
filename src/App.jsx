@@ -14,6 +14,8 @@ import FAQSection from "./pages/faq"
 import ProblemStatement from "./components/ProblemStatement"
 import AllStatementsPage from "./pages/AllStatementsPage"
 import RegistrationInstructions from "./pages/registrationInstructions"
+import ParallaxBackdrop from "./components/ParallaxBackdrop"
+import ParallaxSection from "./components/ParallaxSection"
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
 
@@ -40,7 +42,8 @@ function App() {
 
   return (
     <Router>
-      <div className="flex flex-col bg-transparent">
+      <div className="relative flex flex-col bg-transparent">
+        <ParallaxBackdrop />
         <AnimatePresence>
           {showIntro && (
             <motion.div
@@ -61,16 +64,16 @@ function App() {
             <Route path="/" element={
               <>
                 <LandingPage />
-                <AboutUs />
-                <Countdown />
-                <Tagline />
-                <Perks />
-                <ProblemStatement />
-                <Prizes />
-                <OurSponsors />
-                <MerchSection />
-                <FAQSection />
-                <Footer />
+                <ParallaxSection speed={32}><AboutUs /></ParallaxSection>
+                <ParallaxSection speed={44}><Countdown /></ParallaxSection>
+                <ParallaxSection speed={28}><Tagline /></ParallaxSection>
+                <ParallaxSection speed={40}><Perks /></ParallaxSection>
+                <ParallaxSection speed={30}><ProblemStatement /></ParallaxSection>
+                <ParallaxSection speed={44}><Prizes /></ParallaxSection>
+                <ParallaxSection speed={26}><OurSponsors /></ParallaxSection>
+                <ParallaxSection speed={38}><MerchSection /></ParallaxSection>
+                <ParallaxSection speed={30}><FAQSection /></ParallaxSection>
+                <ParallaxSection speed={20}><Footer /></ParallaxSection>
               </>
             } />
             <Route path="/all-statements" element={<AllStatementsPage />} />
