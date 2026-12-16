@@ -18,7 +18,7 @@ export default function RegisterButton({ className = "" }) {
         </div>
       </div>
       <div className="absolute border-[#F4F1EA]/80 border-[2.5px] border-solid inset-0 pointer-events-none rounded-[30px] z-20" />
-      <div className="absolute border-[#F4F1EA] border-[2.5px] border-solid inset-0 pointer-events-none rounded-[30px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out shadow-[0px_0px_28px_0px_rgba(255,107,61,0.55)] z-20" />
+      <div className="absolute border-[#F4F1EA] border-[2.5px] border-solid inset-0 pointer-events-none rounded-[30px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out shadow-[0px_0px_28px_0px_rgba(240,77,88,0.5)] z-20" />
     </button>
   );
 }

@@ -6,7 +6,7 @@ export default function FigmaRegisterButton({ className = "" }) {
   return (
     <button
       onClick={handleClick}
-      className={`group noise-gradient-accent noise-overlay overflow-hidden relative rounded-[10.8759px] w-full h-[60px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-6px_rgba(255,107,61,0.55)] active:translate-y-0 active:scale-[0.985] border border-[#F4F1EA]/25 flex items-center justify-center ${className}`}
+      className={`group noise-gradient-accent noise-overlay overflow-hidden relative rounded-[10.8759px] w-full h-[60px] cursor-pointer transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-6px_rgba(240,77,88,0.5)] active:translate-y-0 active:scale-[0.985] border border-[#F4F1EA]/25 flex items-center justify-center ${className}`}
     >
       <span
         aria-hidden="true"

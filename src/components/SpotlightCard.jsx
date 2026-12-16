@@ -7,7 +7,7 @@ export default function SpotlightCard({
   children,
   className = "",
   innerClassName = "",
-  spotlightColor = "rgba(255, 107, 61, 0.18)",
+  spotlightColor = "rgba(240, 77, 88, 0.18)",
   borderRadius = "16.63px",
 }) {
   const divRef = useRef(null);
@@ -30,7 +30,7 @@ export default function SpotlightCard({
       style={{
         borderRadius,
         background:
-          "linear-gradient(155.8deg, rgba(244, 241, 234, 0.2) 0%, rgba(255, 107, 61, 0.48) 16%, rgba(244, 241, 234, 0.12) 50%, rgba(229, 154, 60, 0.42) 84%, rgba(255, 107, 61, 0.36) 100%)",
+          "linear-gradient(155.8deg, rgba(244, 241, 234, 0.2) 0%, rgba(240, 77, 88, 0.48) 16%, rgba(244, 241, 234, 0.12) 50%, rgba(216, 195, 165, 0.42) 84%, rgba(240, 77, 88, 0.36) 100%)",
       }}
     >
       <div
@@ -43,7 +43,7 @@ export default function SpotlightCard({
           className="pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out"
           style={{
             opacity,
-            background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${spotlightColor}, rgba(229, 154, 60, 0.06) 45%, transparent 72%)`,
+            background: `radial-gradient(420px circle at ${position.x}px ${position.y}px, ${spotlightColor}, rgba(216, 195, 165, 0.06) 45%, transparent 72%)`,
             zIndex: 2,
           }}
         />
