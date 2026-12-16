@@ -29,7 +29,7 @@ export default function FAQCard({ number, question, answer }) {
             className="pointer-events-none absolute inset-0 transition-opacity duration-500"
             style={{
               opacity: spot.opacity,
-              background: `radial-gradient(360px circle at ${spot.x}px ${spot.y}px, rgba(240, 77, 88, 0.2), rgba(216, 195, 165, 0.08) 45%, transparent 72%)`,
+              background: `radial-gradient(360px circle at ${spot.x}px ${spot.y}px, rgba(94, 155, 255, 0.2), rgba(180, 204, 232, 0.08) 45%, transparent 72%)`,
               zIndex: 2,
             }}
           />

@@ -22,10 +22,10 @@
 :root {
   --color-black: #0B1215;
   --color-white: #F4F1EA;
-  --color-secondary: #F04D58;
+  --color-secondary: #5E9BFF;
   --color-surface: #111B20;
   --color-surface-elevated: #17242A;
-  --color-yellow: #D8C3A5;
+  --color-yellow: #B4CCE8;
 }
 
 html,
@@ -45,9 +45,9 @@ body {
   background-color: #090E11;
   background-image:
     radial-gradient(ellipse 80% 50% at 12% 8%, rgba(22, 54, 64, 0.58) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 50% at 88% 28%, rgba(58, 16, 26, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 28%, rgba(20, 38, 66, 0.36) 0%, transparent 62%),
     radial-gradient(ellipse 85% 55% at 25% 75%, rgba(16, 40, 48, 0.52) 0%, transparent 68%),
-    radial-gradient(ellipse 60% 45% at 80% 92%, rgba(44, 14, 22, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 80% 92%, rgba(18, 32, 56, 0.3) 0%, transparent 60%),
     linear-gradient(180deg, #090E11 0%, #0E181D 48%, #0A1115 100%);
   background-attachment: fixed;
 }
@@ -82,16 +82,16 @@ body::after {
 .noise-gradient-surface {
   background-color: var(--color-surface);
   background-image:
-    radial-gradient(120% 90% at 0% 0%, rgba(240, 77, 88, 0.08) 0%, transparent 55%),
-    radial-gradient(100% 80% at 100% 100%, rgba(216, 195, 165, 0.07) 0%, transparent 55%),
+    radial-gradient(120% 90% at 0% 0%, rgba(94, 155, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(100% 80% at 100% 100%, rgba(180, 204, 232, 0.07) 0%, transparent 55%),
     linear-gradient(145deg, var(--color-surface-elevated) 0%, var(--color-surface) 52%, var(--color-black) 100%);
 }
 
 .noise-gradient-accent {
   background-color: var(--color-secondary);
   background-image:
-    radial-gradient(90% 120% at 15% 15%, rgba(244, 241, 234, 0.22) 0%, transparent 55%),
-    linear-gradient(135deg, var(--color-secondary) 0%, #E57F7B 52%, var(--color-yellow) 100%);
+    radial-gradient(90% 120% at 15% 15%, rgba(244, 241, 234, 0.24) 0%, transparent 55%),
+    linear-gradient(135deg, var(--color-secondary) 0%, #8BB6F4 52%, var(--color-yellow) 100%);
 }
 
 @keyframes star-movement-bottom {
@@ -130,9 +130,9 @@ body {
   background-color: #090E11;
   background-image:
     radial-gradient(ellipse 80% 50% at 12% 8%, rgba(22, 54, 64, 0.58) 0%, transparent 65%),
-    radial-gradient(ellipse 65% 50% at 88% 28%, rgba(58, 16, 26, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 28%, rgba(20, 38, 66, 0.36) 0%, transparent 62%),
     radial-gradient(ellipse 85% 55% at 25% 75%, rgba(16, 40, 48, 0.52) 0%, transparent 68%),
-    radial-gradient(ellipse 60% 45% at 80% 92%, rgba(44, 14, 22, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 80% 92%, rgba(18, 32, 56, 0.3) 0%, transparent 60%),
     linear-gradient(180deg, #090E11 0%, #0E181D 48%, #0A1115 100%);
   background-attachment: fixed;
 }
