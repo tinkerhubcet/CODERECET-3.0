@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../components/ProblemStatement.css';
+import SpotlightCard from '../components/SpotlightCard';
 
 const statements = [
   {
@@ -97,26 +98,10 @@ const statements = [
 
 function ProblemStatementCard({ title, summary }) {
   return (
-    <div className="w-full mb-6" style={{
-      padding: "1.04px",
-      borderRadius: "16.63px",
-      background: `linear-gradient(155.8deg, rgba(163,163,163,0.5) 0%, rgba(230,248,90,0.5) 10%, rgba(255,255,255,0.375) 45%, rgba(163,163,163,0.5) 75%, rgba(230,248,90,0.5) 100%)`,
-      backgroundClip: "padding-box",
-      WebkitBackgroundClip: "padding-box",
-    }}>
-      <div
-        className="h-full w-full flex flex-col justify-center p-4 md:p-6"
-        style={{
-          borderRadius: "15.6px",
-          backgroundColor: "#181818",
-          backgroundImage:
-            "linear-gradient(156.51deg, rgba(250, 250, 250, 0.25) -151.95%, rgba(8, 8, 8, 0.25) 55.32%, rgba(107, 107, 107, 0.25) 202.54%)",
-        }}
-      >
-        <h3 className="font-bold font-tactic_sans text-[22px] md:text-[26px] mb-2 text-white">{title}</h3>
-        <p className="font-tactic_sans text-custom-secondary text-[16px] md:text-[18px]">{summary}</p>
-      </div>
-    </div>
+    <SpotlightCard className="w-full mb-6" innerClassName="flex flex-col justify-center p-4 md:p-6">
+      <h3 className="font-bold font-tactic_sans text-[22px] md:text-[26px] mb-2 text-custom-white">{title}</h3>
+      <p className="font-tactic_sans text-custom-secondary text-[16px] md:text-[18px]">{summary}</p>
+    </SpotlightCard>
   );
 }
 
@@ -128,13 +113,13 @@ function AllStatementsPage() {
   }, []);
 
   return (
-    <section className="problem-section w-full bg-[#1a1a1a] min-h-screen flex flex-col items-center pt-12 md:py-20 overflow-x-hidden relative" id="all-statements">
+    <section className="problem-section w-full bg-transparent min-h-screen flex flex-col items-center pt-12 md:py-20 overflow-x-hidden relative" id="all-statements">
       <div className="mb-8 leading-none text-center px-4 w-full">
         <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">PROBLEM</span>
         <span className="font-thomeo text-white text-[56px] md:text-[76px] block -mt-2">STATEMENTS</span>
       </div>
       
-      <div className="w-full max-w-6xl md:rounded-2xl bg-transparent md:bg-[#222] md:p-8 flex flex-col items-center relative">
+      <div className="w-full max-w-6xl md:rounded-2xl bg-transparent md:bg-[#111B20]/80 md:backdrop-blur-md md:border md:border-white/10 md:p-8 flex flex-col items-center relative">
         <button
           onClick={() => navigate(-1)}
           className="absolute top-4 right-4 md:top-8 md:right-8 z-10 bg-black/70 hover:bg-black p-2 rounded-full transition-all duration-200"
@@ -150,7 +135,7 @@ function AllStatementsPage() {
             ref={pdfRef}
             src="/data/questions/questions.pdf#view=FitH&zoom=page-width&toolbar=0&navpanes=0&scrollbar=0"
             title="Problem Statements PDF"
-            className="w-full border-0 md:rounded-2xl md:border-4 md:border-yellow-300 bg-white"
+            className="w-full border-0 md:rounded-2xl md:border-4 md:border-custom-secondary/60 bg-white"
             style={{
               minHeight: "85vh",
               height: "100%",

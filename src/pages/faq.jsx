@@ -41,7 +41,7 @@ const faqs = [
 
 export default function FAQSection() {
   return (
-    <section className="bg-custom-black w-full px-2 md:px-10 py-40 relative overflow-visible">
+    <section className="bg-transparent w-full px-2 md:px-10 py-40 relative overflow-visible">
       <img
         src="/assets/faq/tunnel.webp"
         alt="Tunnel Background"

@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './ProblemStatement.css';
 import { useNavigate } from 'react-router-dom';
+import SpotlightCard from './SpotlightCard';
+import StarBorderButton from './StarBorderButton';
 
 const statements = [
   {
@@ -97,27 +99,10 @@ const statements = [
 
 function ProblemStatementCard({ title, summary }) {
   return (
-    <div style={{
-      padding: "1.04px",
-      borderRadius: "16.63px",
-      background: `linear-gradient(155.8deg, rgba(163,163,163,0.5) 0%, rgba(230,248,90,0.5) 10%, rgba(255,255,255,0.375) 45%, rgba(163,163,163,0.5) 75%, rgba(230,248,90,0.5) 100%)`,
-      backgroundClip: "padding-box",
-      WebkitBackgroundClip: "padding-box",
-      height: "100%",
-    }}>
-      <div
-        className="h-full w-full flex flex-col justify-start p-4 md:p-6"
-        style={{
-          borderRadius: "15.6px",
-          backgroundColor: "#181818",
-          backgroundImage:
-            "linear-gradient(156.51deg, rgba(250, 250, 250, 0.25) -151.95%, rgba(8, 8, 8, 0.25) 55.32%, rgba(107, 107, 107, 0.25) 202.54%)",
-        }}
-      >
-        <h3 className="font-bold font-tactic_sans text-[18px] md:text-[20px] mb-2 text-white">{title}</h3>
-        <p className="font-tactic_sans text-custom-secondary text-[14px] md:text-[16px]">{summary}</p>
-      </div>
-    </div>
+    <SpotlightCard className="h-full" innerClassName="flex flex-col justify-start p-4 md:p-6">
+      <h3 className="font-bold font-tactic_sans text-[18px] md:text-[20px] mb-2 text-custom-white">{title}</h3>
+      <p className="font-tactic_sans text-custom-secondary text-[14px] md:text-[16px]">{summary}</p>
+    </SpotlightCard>
   );
 }
 
@@ -163,7 +148,7 @@ function ProblemStatement() {
   };
 
   return (
-    <section className="problem-section py-12 md:py-20 bg-[#f8fafc] overflow-x-hidden" id="problem-statements">
+    <section className="problem-section py-12 md:py-20 bg-transparent overflow-x-hidden" id="problem-statements">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-[100px]">
         <div className="mb-12 leading-none">
           <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">PROBLEM</span>
@@ -217,12 +202,9 @@ function ProblemStatement() {
         </div>
 
         <div className="flex justify-center mt-12">
-          <button
-            className="glassy-btn px-8 py-3 rounded-full text-white font-bold font-tactic_sans text-lg bg-gradient-to-br from-[#232323] to-[#1a1a1a] border border-custom-secondary backdrop-blur-md shadow-lg hover:scale-105 transition-transform"
-            onClick={() => navigate('/all-statements')}
-          >
+          <StarBorderButton onClick={() => navigate('/all-statements')}>
             VIEW STATEMENTS IN DETAIL
-          </button>
+          </StarBorderButton>
         </div>
       </div>
     </section>

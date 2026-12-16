@@ -17,7 +17,7 @@ export default function MerchSection() {
   }, []);
 
   return (
-    <div className="relative isolate flex flex-col items-center justify-center w-full bg-custom-black py-20 md:py-40 px-4 min-h-[500px] md:min-h-[600px] overflow-hidden">
+    <div className="relative isolate flex flex-col items-center justify-center w-full bg-transparent py-20 md:py-40 px-4 min-h-[500px] md:min-h-[600px] overflow-hidden">
       <img
         src="/assets/merch/merch_mask.webp"
         alt=""

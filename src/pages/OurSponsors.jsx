@@ -1,39 +1,15 @@
-const sponsorCardStyle = {
-  padding: "1.04px",
-  borderRadius: "16.63px",
-
-  background: `
-    linear-gradient(155.8deg,
-      rgba(163,163,163,0.5) 0%,
-      rgba(230,248,90,0.5) 10%,
-      rgba(255,255,255,0.375) 45%,
-      rgba(163,163,163,0.5) 75%,
-      rgba(230,248,90,0.5) 100%
-    )
-  `,
-
-  backgroundClip: "padding-box",
-  WebkitBackgroundClip: "padding-box",
-};
-
-
+import SpotlightCard from "../components/SpotlightCard";
 
 function SponsorBox({ children, className = "", innerClassName = "" }) {
   return (
-    <div className={`w-full ${className}`} style={sponsorCardStyle}>
-      <div
-        className={`h-full w-full flex items-center justify-center ${innerClassName}`}
-        style={{
-          borderRadius: "15.6px",
-          backgroundColor: "#181818",
-          backgroundImage:
-            "linear-gradient(156.51deg, rgba(250, 250, 250, 0.25) -151.95%, rgba(8, 8, 8, 0.25) 55.32%, rgba(107, 107, 107, 0.25) 202.54%)",
-        }}
-
-      >
+    <SpotlightCard
+      className={`w-full ${className}`}
+      innerClassName={`flex items-center justify-center ${innerClassName}`}
+    >
+      <div className="h-full w-full flex items-center justify-center">
         {children}
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
 
@@ -42,7 +18,7 @@ function OurSponsors() {
   return (
     <section
       id="sponsors"
-      className="bg-custom-black w-full"
+      className="bg-transparent w-full"
       aria-label="Our Sponsors"
     >
       <div className="relative  px-6 py-16 md:py-20 lg:border-custom-gray lg:border-y lg:-mt-40 lg:py-40">
