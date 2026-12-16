@@ -6,7 +6,7 @@ export default function FigmaRegisterButton({ className = "" }) {
   return (
     <button
       onClick={handleClick}
-      className={`bg-[#c88d28] overflow-clip relative rounded-[10.8759px] w-full h-[60px] cursor-pointer transition-all duration-300 ease-in-out hover:bg-[#b07d20] flex items-center justify-center ${className}`}
+      className={`bg-custom-secondary overflow-clip relative rounded-[10.8759px] w-full h-[60px] cursor-pointer transition-all duration-300 ease-in-out hover:bg-[#e85d31] flex items-center justify-center ${className}`}
     >
       <div className="flex items-center justify-center gap-2">
         <span className="font-seasons_r text-[20px] text-[#0A0A0A] leading-none">

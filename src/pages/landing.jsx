@@ -41,11 +41,11 @@ function LandingPage() {
   return (
     <>
       <div id="landing" className="overflow-x-hidden">
-        <div className="min-h-screen bg-custom-black">
+        <div className="min-h-screen bg-transparent">
           <div className="flex justify-center w-full fixed top-0 sm:top-6 lg:top-8 z-50 px-4">
             <nav className="flex justify-between items-center w-full max-w-[1340px] h-[64px] bg-black/10 backdrop-blur-md border border-white/10 rounded-full px-6 lg:px-10">
               <div className="flex-1 flex justify-start items-center">
-                <ul className="sm:flex hidden text-xs lg:text-sm font-tactic_sans space-x-6 lg:space-x-10 text-[#fffffa] items-center tracking-wide">
+                <ul className="sm:flex hidden text-xs lg:text-sm font-tactic_sans space-x-6 lg:space-x-10 text-custom-white items-center tracking-wide">
                   <li>
                     <Link to="about" smooth={true} duration={500} className="cursor-pointer hover:text-custom-secondary transition-colors">
                       About
@@ -97,7 +97,7 @@ function LandingPage() {
                     title="Registration Instructions"
                     className="rounded-full w-10 h-10 cursor-pointer border border-white/20 hover:bg-white/10 transition-colors inline-flex items-center justify-center"
                   >
-                    <span className="font-tactic_sans text-[#fffffa] text-base leading-none">i</span>
+                    <span className="font-tactic_sans text-custom-white text-base leading-none">i</span>
                   </RouterLink>
                   <a href="https://code-recet-3.devfolio.co/application" target="_blank" rel="noopener noreferrer" className="rounded-full px-6 py-2 cursor-pointer border border-white/20 hover:bg-white/10 transition-colors inline-block">
                     <span className="font-tactic_sans text-[#fffffa] text-xs lg:text-sm tracking-wide">
@@ -260,7 +260,7 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
               </div>
             </div>
 
-            <div className="lg:h-20 absolute bottom-0 w-full z-10 bg-custom-black inline-flex flex-nowrap border-2 border-l-0 border-r-0 border-custom-gray">
+            <div className="lg:h-20 absolute bottom-0 w-full z-10 bg-[#0B1215]/85 backdrop-blur-md inline-flex flex-nowrap border-2 border-l-0 border-r-0 border-custom-gray/50">
               <div className="overflow-hidden relative">
                 <div className="flex animate-infinite-scroll space-x-16 sm:space-x-36 p-2 pt-3">
                   {words.concat(words).map((word, index) => (
@@ -389,7 +389,7 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
                   </svg>
                 </button>
               </div>
-              <div className="bg-[#2a2a2a] rounded-lg p-4 border border-[#333333]">
+              <div className="bg-[#17242A] rounded-lg p-4 border border-[#24363E]">
                 <div className="text-center text-custom-white font-satoshi_v mb-4">
                   <div className="text-lg font-bold">March 2026</div>
                 </div>
@@ -400,7 +400,7 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
                   {Array.from({ length: 31 }, (_, i) => (
                     <div
                       key={i}
-                      className={`p-2 rounded-md ${i + 1 === 13 ? 'bg-custom-secondary text-black font-bold' : 'hover:bg-[#3a3a3a]'}`}
+                      className={`p-2 rounded-md ${i + 1 === 13 ? 'bg-custom-secondary text-black font-bold' : 'hover:bg-[#1F3038]'}`}
                     >
                       {i + 1}
                     </div>

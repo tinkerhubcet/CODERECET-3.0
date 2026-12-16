@@ -10,13 +10,12 @@ export default function FAQCard({ number, question, answer }) {
       >
         
         <div
-          className="faq-flip-card-front [backface-visibility:hidden] relative rounded-[44px] px-10 py-12 min-h-[217px] overflow-hidden flex flex-col justify-between cursor-pointer"
+          className="faq-flip-card-front [backface-visibility:hidden] relative rounded-[44px] px-10 py-12 min-h-[217px] overflow-hidden flex flex-col justify-between cursor-pointer border border-white/10"
           style={{
-            background: `linear-gradient(to top right, #A3A3A3 0%, #212121 15%, #121212 30%, #0e0e0e 50%, #101010 70%, #1b1b1b 85%, #212121 100%)`
+            background: `linear-gradient(135deg, rgba(255, 107, 61, 0.16) 0%, #162329 22%, #0E171B 55%, #121D22 85%, #1B2B32 100%)`
           }}
           onClick={() => setIsFlipped(true)}
         >
-          <div className="absolute inset-0 opacity-[0.15] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
           <span className="font-thomeo text-[200px] text-custom-secondary absolute bottom-[-40px] left-6 leading-none select-none">
             {number}
           </span>
@@ -27,7 +26,7 @@ export default function FAQCard({ number, question, answer }) {
 
         
         <div
-          className="faq-flip-card-back [backface-visibility:hidden] [transform:rotateY(180deg)] absolute inset-0 flex items-center justify-center rounded-[44px] px-10 py-12 min-h-[217px] overflow-hidden cursor-pointer bg-[#121212]"
+          className="faq-flip-card-back [backface-visibility:hidden] [transform:rotateY(180deg)] absolute inset-0 flex items-center justify-center rounded-[44px] px-10 py-12 min-h-[217px] overflow-hidden cursor-pointer bg-[#0E171B] border border-custom-secondary/30"
           onClick={() => {
             const card = document.activeElement;
             if (card) card.offsetHeight;
