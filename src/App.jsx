@@ -10,8 +10,6 @@ import Footer from "./pages/Footer"
 import OurSponsors from "./pages/OurSponsors"
 import MerchSection from "./pages/merch"
 import FAQSection from "./pages/faq"
-import ProblemStatement from "./components/ProblemStatement"
-import AllStatementsPage from "./pages/AllStatementsPage"
 import RegistrationInstructions from "./pages/registrationInstructions"
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
@@ -63,7 +61,6 @@ function App() {
                 <AboutUs />
                 <Tagline />
                 <Perks />
-                <ProblemStatement />
                 <Prizes />
                 <OurSponsors />
                 <MerchSection />
@@ -71,7 +68,6 @@ function App() {
                 <Footer />
               </>
             } />
-            <Route path="/all-statements" element={<AllStatementsPage />} />
             <Route path="/registration-instructions" element={<RegistrationInstructions />} />
           </Routes>
         </motion.div>
