@@ -115,8 +115,12 @@ function AllStatementsPage() {
   return (
     <section className="problem-section w-full bg-transparent min-h-screen flex flex-col items-center pt-12 md:py-20 overflow-x-hidden relative" id="all-statements">
       <div className="mb-8 leading-none text-center px-4 w-full">
-        <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">PROBLEM</span>
-        <span className="font-thomeo text-white text-[56px] md:text-[76px] block -mt-2">STATEMENTS</span>
+        <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">
+          PREVIOUS YEAR<span className="font-satoshi_v">'</span>S
+        </span>
+        <span className="font-thomeo text-custom-white text-[44px] sm:text-[56px] md:text-[76px] block -mt-2">
+          PROBLEM STATEMENTS
+        </span>
       </div>
       
       <div className="w-full max-w-6xl md:rounded-2xl bg-transparent md:bg-[#111B20]/80 md:backdrop-blur-md md:border md:border-white/10 md:p-8 flex flex-col items-center relative">

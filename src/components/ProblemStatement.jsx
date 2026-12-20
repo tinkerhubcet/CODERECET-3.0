@@ -151,8 +151,12 @@ function ProblemStatement() {
     <section className="problem-section py-12 md:py-20 bg-transparent overflow-x-hidden" id="problem-statements">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-[100px]">
         <div className="mb-12 leading-none">
-          <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">PROBLEM</span>
-          <span className="font-thomeo text-white text-[56px] md:text-[76px] block -mt-2">STATEMENTS</span>
+          <span className="font-hoops_brother text-custom-secondary text-[36px] md:text-[47px] block">
+            PREVIOUS YEAR<span className="font-satoshi_v">'</span>S
+          </span>
+          <span className="font-thomeo text-custom-white text-[44px] sm:text-[56px] md:text-[76px] block -mt-2">
+            PROBLEM STATEMENTS
+          </span>
         </div>
         
         <div className="relative">

@@ -46,11 +46,6 @@ function LandingPage() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="prizes" smooth={true} duration={500} className="cursor-pointer hover:text-custom-secondary transition-colors">
-                      Prizes
-                    </Link>
-                  </li>
-                  <li>
                     <Link to="sponsors" smooth={true} duration={500} className="cursor-pointer hover:text-custom-secondary transition-colors">
                       Sponsors
                     </Link>
@@ -120,11 +115,6 @@ function LandingPage() {
                     <li className="text-left">
                       <Link to="perks" smooth={true} duration={500} className="cursor-pointer" onClick={() => setIsOpen(false)}>
                         Perks
-                      </Link>
-                    </li>
-                    <li className="text-left">
-                      <Link to="prizes" smooth={true} duration={500} className="cursor-pointer" onClick={() => setIsOpen(false)}>
-                        Prizes
                       </Link>
                     </li>
                     <li className="text-left">

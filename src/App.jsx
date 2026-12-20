@@ -5,11 +5,12 @@ import LandingPage from "./pages/landing"
 import AboutUs from "./pages/aboutus"
 import Perks from "./pages/perks"
 import Tagline from "./pages/tagline"
-import Prizes from "./pages/prizes"
 import Footer from "./pages/Footer"
 import OurSponsors from "./pages/OurSponsors"
 import MerchSection from "./pages/merch"
 import FAQSection from "./pages/faq"
+import ProblemStatement from "./components/ProblemStatement"
+import AllStatementsPage from "./pages/AllStatementsPage"
 import RegistrationInstructions from "./pages/registrationInstructions"
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
 
@@ -61,13 +62,14 @@ function App() {
                 <AboutUs />
                 <Tagline />
                 <Perks />
-                <Prizes />
+                <ProblemStatement />
                 <OurSponsors />
                 <MerchSection />
                 <FAQSection />
                 <Footer />
               </>
             } />
+            <Route path="/all-statements" element={<AllStatementsPage />} />
             <Route path="/registration-instructions" element={<RegistrationInstructions />} />
           </Routes>
         </motion.div>

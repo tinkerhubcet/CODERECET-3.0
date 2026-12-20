@@ -13,7 +13,7 @@ const faqs = [
   {
     number: "02",
     question: "Who owns the code submitted?",
-    answer: "All code and projects submitted belong to Armada.",
+    answer: "All code and projects submitted belong to you.",
   },
   {
     number: "03",
