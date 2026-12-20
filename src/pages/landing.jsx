@@ -52,11 +52,6 @@ function LandingPage() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="countdown" smooth={true} duration={500} className="cursor-pointer hover:text-custom-secondary transition-colors">
-                      Timeline
-                    </Link>
-                  </li>
-                  <li>
                     <Link to="perks" smooth={true} duration={500} className="cursor-pointer hover:text-custom-secondary transition-colors">
                       Perks
                     </Link>
@@ -134,11 +129,6 @@ function LandingPage() {
                     <li className="text-left">
                       <Link to="about" smooth={true} duration={500} className="cursor-pointer" onClick={() => setIsOpen(false)}>
                         About
-                      </Link>
-                    </li>
-                    <li className="text-left">
-                      <Link to="countdown" smooth={true} duration={500} className="cursor-pointer" onClick={() => setIsOpen(false)}>
-                        Timeline
                       </Link>
                     </li>
                     <li className="text-left">

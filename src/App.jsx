@@ -2,7 +2,6 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import IntroPage from "./pages/intro"
 import LandingPage from "./pages/landing"
-import Countdown from "./pages/countdown"
 import AboutUs from "./pages/aboutus"
 import Perks from "./pages/perks"
 import Tagline from "./pages/tagline"
@@ -62,7 +61,6 @@ function App() {
               <>
                 <LandingPage />
                 <AboutUs />
-                <Countdown />
                 <Tagline />
                 <Perks />
                 <ProblemStatement />
