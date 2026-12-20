@@ -1,21 +1,10 @@
-import { useState, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
+import { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { Link as RouterLink } from "react-router-dom";
-import { createBlendy } from "blendy";
 
 
 function LandingPage() {
   const [isOpen, setIsOpen] = useState(false);
-  const [showLocation, setShowLocation] = useState(false);
-  const [showCalendar, setShowCalendar] = useState(false);
-  const [locationClosing, setLocationClosing] = useState(false);
-  const [calendarClosing, setCalendarClosing] = useState(false);
-  const blendyRef = useRef(null);
-
-  useEffect(() => {
-    blendyRef.current = createBlendy({ animation: 'dynamic' });
-  }, []);
 
   useEffect(() => {
     const script = document.createElement('script');
@@ -199,55 +188,6 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
                 alt="Cube"
                 style={{ minWidth: '120px', maxWidth: '400px' }}
               />
-
-              <div className="absolute left-0 right-0 mx-auto flex flex-row flex-wrap justify-between items-center px-4 sm:px-10 top-[60%] md:top-[70%] lg:top-[30%] gap-4">
-                <div className="relative w-[110px] sm:w-full max-w-[180px] sm:max-w-[220px] md:max-w-[260px]">
-                  <div
-                    className="border border-custom-secondary rounded-lg px-4 py-3 sm:px-6 sm:py-4 text-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-custom-secondary/10 bg-opacity-80 backdrop-blur-sm"
-                    style={{ boxShadow: '0 0 20px rgba(230, 248, 90, 0.25)' }}
-                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 30px rgba(230, 248, 90, 0.5)'}
-                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(230, 248, 90, 0.25)'}
-                    data-blendy-from="calendar"
-                  >
-                    <div>
-                      <div className="text-2xl sm:text-4xl lg:text-5xl font-bold text-custom-white font-thomeo">27</div>
-                      <div className="text-xs sm:text-sm lg:text-base text-custom-white font-tactic_sans">March</div>
-                    </div>
-                  </div>
-                  <button
-                    aria-label="Open calendar modal"
-                    className="absolute inset-0 w-full h-full z-30 cursor-pointer"
-                    style={{ background: 'transparent', border: 'none', padding: 0, margin: 0, outline: 'none' }}
-                    onClick={() => {
-                      setShowCalendar(true);
-                      requestAnimationFrame(() => { blendyRef.current?.toggle('calendar'); });
-                    }}
-                  />
-                </div>
-                <div className="relative w-[110px] sm:w-full max-w-[180px] sm:max-w-[220px] md:max-w-[260px]">
-                  <div
-                    className="border border-custom-secondary rounded-lg px-4 py-3 sm:px-6 sm:py-4 text-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-custom-secondary/10 bg-opacity-80 backdrop-blur-sm"
-                    style={{ boxShadow: '0 0 20px rgba(230, 248, 90, 0.25)' }}
-                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 30px rgba(230, 248, 90, 0.5)'}
-                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(230, 248, 90, 0.25)'}
-                    data-blendy-from="location"
-                  >
-                    <div>
-                      <div className="text-lg sm:text-xl lg:text-2xl font-bold text-custom-white font-thomeo">CET</div>
-                      <div className="text-xs sm:text-sm lg:text-sm text-custom-white font-tactic_sans">Join Us At</div>
-                    </div>
-                  </div>
-                  <button
-                    aria-label="Open location modal"
-                    className="absolute inset-0 w-full h-full z-30 cursor-pointer"
-                    style={{ background: 'transparent', border: 'none', padding: 0, margin: 0, outline: 'none' }}
-                    onClick={() => {
-                      setShowLocation(true);
-                      requestAnimationFrame(() => { blendyRef.current?.toggle('location'); });
-                    }}
-                  />
-                </div>
-              </div>
             </div>
 
             <div className="lg:h-20 absolute bottom-0 w-full z-10 bg-[#0B1215]/85 backdrop-blur-md inline-flex flex-nowrap border-2 border-l-0 border-r-0 border-custom-gray/50">
@@ -267,162 +207,6 @@ Add overflow-x-hidden pointer-events-none select-none z-10"
           </div>
         </div>
       </div>
-
-      {showLocation && createPortal(
-        <div
-          className={`fixed inset-0 z-[99999] flex items-center justify-center pointer-events-auto ${locationClosing ? 'animate-[fadeOut_0.5s_ease-in-forwards]' : 'animate-[fadeIn_0.4s_ease-out]'}`}
-          style={{ touchAction: 'auto', pointerEvents: 'auto' }}
-        >
-          <div
-            className={`absolute inset-0 bg-black/60 pointer-events-auto ${locationClosing ? 'animate-[fadeOut_0.5s_ease-in-forwards]' : 'animate-[fadeIn_0.4s_ease-out]'}`}
-            style={{ zIndex: 1, touchAction: 'auto', pointerEvents: 'auto' }}
-            onClick={() => {
-              setLocationClosing(true);
-              blendyRef.current?.untoggle('location');
-              setTimeout(() => {
-                setShowLocation(false);
-                setLocationClosing(false);
-              }, 500);
-            }}
-          />
-          <div
-            className={`bg-custom-black border-2 border-custom-secondary rounded-xl p-6 w-[90vw] max-w-[500px] relative z-[100000] pointer-events-auto ${locationClosing ? 'animate-[fadeOut_0.5s_ease-in-forwards]' : 'animate-[fadeIn_0.4s_ease-out]'}`}
-            data-blendy-to="location"
-            style={{ zIndex: 2, touchAction: 'auto', pointerEvents: 'auto' }}
-          >
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-custom-white font-tactic_sans text-xl font-bold">Location</h2>
-                <button
-                  className="bg-black/70 hover:bg-black p-2 rounded-full transition-all duration-200"
-                  onClick={() => {
-                    setLocationClosing(true);
-                    blendyRef.current?.untoggle('location');
-                    setTimeout(() => {
-                      setShowLocation(false);
-                      setLocationClosing(false);
-                    }, 500);
-                  }}
-                  aria-label="Close location"
-                >
-                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-              <div className="rounded-lg overflow-hidden">
-                <div className="flex flex-col items-start gap-4 p-4">
-                  <div className="font-tactic_sans text-base" style={{ color: '#ffffff' }}>
-                    College of Engineering Trivandrum (CET)<br/>
-                    Engineering College, Sreekaryam - Kulathoor Rd,<br/>
-                    P.O, Sreekaryam, Thiruvananthapuram, Kerala 695016
-                  </div>
-                  <a
-                    href="https://www.google.com/maps?ll=8.545851,76.906341&z=14&t=h&hl=en&gl=IN&mapclient=embed&cid=10966914584765216632"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-4 sm:px-6 py-2 rounded-full border border-custom-secondary font-tactic_sans text-custom-secondary text-base sm:text-lg hover:bg-custom-secondary/10 transition-colors duration-200 shadow-md"
-                    style={{ minHeight: '40px', lineHeight: '1.2', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center', maxWidth: '100%', overflow: 'hidden' }}
-                  >
-                    <img
-                      src="/assets/landing/gmaps.png"
-                      alt="Google Maps Logo"
-                      className="w-5 h-5 sm:w-6 sm:h-6 mr-2 flex-shrink-0"
-                      style={{ borderRadius: '4px', background: 'white', padding: '2px', display: 'block' }}
-                    />
-                    <span className="truncate">Open in Google Maps</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
-      
-      {showCalendar && createPortal(
-        <div
-          className={`fixed inset-0 z-[9999] flex items-center justify-center ${calendarClosing ? 'animate-[fadeOut_0.5s_ease-in-forwards]' : 'animate-[fadeIn_0.4s_ease-out]'}`}
-        >
-          <div
-            className={`absolute inset-0 bg-black/60 ${calendarClosing ? 'animate-[fadeOut_0.5s_ease-in-forwards]' : 'animate-[fadeIn_0.4s_ease-out]'}`}
-            onClick={() => {
-              setCalendarClosing(true);
-              blendyRef.current?.untoggle('calendar');
-              setTimeout(() => {
-                setShowCalendar(false);
-                setCalendarClosing(false);
-              }, 500);
-            }}
-          />
-          <div
-            className={`bg-custom-black border-2 border-custom-secondary rounded-xl p-6 w-[90vw] max-w-[400px] relative z-10 ${calendarClosing ? 'animate-[fadeOut_0.5s_ease-in-forwards]' : 'animate-[fadeIn_0.4s_ease-out]'}`}
-            data-blendy-to="calendar"
-          >
-            <div>
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-custom-white font-satoshi_v text-xl font-bold">Event Date</h2>
-                <button
-                  className="bg-black/70 hover:bg-black p-2 rounded-full transition-all duration-200"
-                  onClick={() => {
-                    setCalendarClosing(true);
-                    blendyRef.current?.untoggle('calendar');
-                    setTimeout(() => {
-                      setShowCalendar(false);
-                      setCalendarClosing(false);
-                    }, 500);
-                  }}
-                  aria-label="Close calendar"
-                >
-                  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-              <div className="bg-[#17242A] rounded-lg p-4 border border-[#24363E]">
-                <div className="text-center text-custom-white font-satoshi_v mb-4">
-                  <div className="text-lg font-bold">March 2026</div>
-                </div>
-                <div className="grid grid-cols-7 gap-1 text-center text-sm text-custom-white font-satoshi_v">
-                  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
-                    <div key={`h-${i}`} className="p-2 text-gray-500 font-bold">{day}</div>
-                  ))}
-                  {Array.from({ length: 31 }, (_, i) => (
-                    <div
-                      key={i}
-                      className={`p-2 rounded-md ${i + 1 === 13 ? 'bg-custom-secondary text-black font-bold' : 'hover:bg-[#1F3038]'}`}
-                    >
-                      {i + 1}
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <a
-                href="https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20260313T110000Z%2F20260315T013000Z&details=Code%20ReCET%203.0%20is%20a%2036-hour%20hackathon%20that%20blends%20innovation%2C%20creativity%20and%20pure%20coding%20bliss%21%20Conducted%20collaboratively%20by%20TinkerHub%20CET%20and%20IET%20on%20campus%20CET%2C%20this%20hackathon%20is%20set%20to%20ignite%20the%20tech%20spirit%20at%20College%20of%20Engineering%2C%20Trivandrum.&location=College%20of%20Engineering%20Trivandrum%2C%20Sreekaryam%20-%20Kulathoor%20Road%2C%20Ambady%20Nagar%2C%20Chavadimukku%2C%20Engineering%20College%20P.O.%2C%20Thiruvananthapuram%2C%20Kerala%20-%20695016&text=Code%20reCET%203.0"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Add to Google Calendar"
-                className="w-full flex justify-center mt-4"
-                style={{ textDecoration: 'none' }}
-              >
-                <span
-                  className="flex items-center gap-2 px-6 py-3 rounded-lg font-satoshi_v font-bold text-white bg-[#4285F4] hover:bg-[#357ae8] transition-colors duration-200 shadow-md"
-                  style={{ minWidth: 0, justifyContent: 'center' }}
-                >
-                  <img
-                    src="https://www.gstatic.com/calendar/images/dynamiclogo_2020q4/calendar_24_2x.png"
-                    alt="Google Calendar Logo"
-                    className="w-6 h-6 mr-2"
-                    style={{ background: 'white', borderRadius: '4px', padding: '2px' }}
-                  />
-                  Add to Google Calendar
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>,
-        document.body
-      )}
     </>
   );
 }
