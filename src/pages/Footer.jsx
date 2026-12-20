@@ -16,7 +16,6 @@ function Footer() {
             <div className="mb-4"></div>
             <nav className="flex flex-col gap-2 sm:gap-4 text-white text-base sm:text-lg font-tactic_sans items-center md:items-start">
               <a href="#about" className="flex items-center gap-2"><span className="text-custom-secondary text-xl">&gt;</span> About</a>
-              <a href="#countdown" className="flex items-center gap-2"><span className="text-custom-secondary text-xl">&gt;</span> Timeline</a>
               <a href="#perks" className="flex items-center gap-2"><span className="text-custom-secondary text-xl">&gt;</span> Perks</a>
               <a href="#prizes" className="flex items-center gap-2"><span className="text-custom-secondary text-xl">&gt;</span> Prizes</a>
               <a href="#sponsors" className="flex items-center gap-2"><span className="text-custom-secondary text-xl">&gt;</span> Sponsors</a>
